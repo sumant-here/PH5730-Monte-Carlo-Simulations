@@ -1,6 +1,6 @@
 # ⚛️ Monte Carlo Simulation of Classical and Quantum Spin Systems
 
-[![Live Demo](https://img.shields.io/badge/Live_Simulation-GitHub_Pages-38bdf8?style=for-the-badge&logo=googlechrome&logoColor=white)](https://sumant-here.github.io/PH5730/)
+[![Live Demo](https://img.shields.io/badge/Live_Simulation-GitHub_Pages-38bdf8?style=for-the-badge&logo=googlechrome&logoColor=white)](https://sumant-here.github.io/PH5730-Monte-Carlo-Simulations/)
 [![Python](https://img.shields.io/badge/Python-3.9%2B-blue?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
 [![Streamlit](https://img.shields.io/badge/Streamlit-App-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white)](https://streamlit.io/)
 [![Course](https://img.shields.io/badge/Course-PH5730_Computational_Physics-10b981?style=for-the-badge)](https://www.iitm.ac.in/)
@@ -13,7 +13,7 @@
 ## 🌟 Interactive Web Simulation Portal
 
 Experience the simulations live in your browser:
-👉 **[Launch Live Simulation Portal](https://sumant-here.github.io/PH5730/)**
+👉 **[Launch Live Simulation Portal](https://sumant-here.github.io/PH5730-Monte-Carlo-Simulations/)**
 
 ### ✨ Web Portal Capabilities:
 * 🖥️ **60 FPS 2D Spin Lattice Simulator:** Live Metropolis updates on $32\times32$, $48\times48$, and $64\times64$ lattices with customizable cyber-quantum color palettes.
@@ -217,7 +217,7 @@ This repository includes a pre-configured GitHub Actions workflow in [`.github/w
 * **Course:** PH5730 — Computational Physics
 * **Institution:** Indian Institute of Technology Madras (IIT Madras)
 * **Author:** Sumanta Pradhan (Roll No: `EP23B030`)
-* **Repository:** [https://github.com/sumant-here/PH5730](https://github.com/sumant-here/PH5730)
+* **Repository:** [https://github.com/sumant-here/PH5730-Monte-Carlo-Simulations](https://github.com/sumant-here/PH5730-Monte-Carlo-Simulations)
 
 ---
 
