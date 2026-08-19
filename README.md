@@ -1,387 +1,225 @@
-# Monte Carlo Simulation of Classical and Quantum Ising Models
+# ⚛️ Monte Carlo Simulation of Classical and Quantum Spin Systems
 
-A computational physics project exploring **classical and quantum spin systems using Monte Carlo methods**. The project implements **Metropolis Monte Carlo** and **Variational Monte Carlo (VMC)** to study phase transitions, magnetic hysteresis, metastability, relaxation dynamics, and quantum critical behavior.
+[![Live Demo](https://img.shields.io/badge/Live_Simulation-GitHub_Pages-38bdf8?style=for-the-badge&logo=googlechrome&logoColor=white)](https://sumant-here.github.io/PH5730/)
+[![Python](https://img.shields.io/badge/Python-3.9%2B-blue?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
+[![Streamlit](https://img.shields.io/badge/Streamlit-App-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white)](https://streamlit.io/)
+[![Course](https://img.shields.io/badge/Course-PH5730_Computational_Physics-10b981?style=for-the-badge)](https://www.iitm.ac.in/)
+[![Author](https://img.shields.io/badge/Author-Sumanta_Pradhan_(EP23B030)-a855f7?style=for-the-badge)](https://github.com/sumant-here)
 
----
-
-## 📌 Overview
-
-This project investigates the behavior of Ising spin systems using numerical simulations based on statistical mechanics and quantum Monte Carlo techniques.
-
-The work is divided into three major studies:
-
-1. **Classical 2D Anisotropic Ising Model** — investigation of thermal phase transitions and critical temperature.
-2. **Magnetic Hysteresis and Metastability** — study of magnetization reversal, coercive fields, relaxation, and field sweep-rate effects.
-3. **Variational Monte Carlo for Quantum Ising Models** — estimation of ground-state properties and investigation of quantum phase transitions.
-
-The numerical results are compared with theoretical predictions and, where applicable, exact diagonalization results.
+> **An advanced computational physics research suite and interactive web simulation platform investigating classical and quantum phase transitions, dynamic magnetic hysteresis, metastability, and Variational Monte Carlo (VMC) techniques.**
 
 ---
 
-## 🎯 Objectives
+## 🌟 Interactive Web Simulation Portal
 
-* Implement Monte Carlo algorithms for spin-system simulations.
-* Study thermal phase transitions in classical Ising models.
-* Investigate the effects of anisotropic interactions.
-* Analyze magnetic hysteresis and metastable states.
-* Study magnetization reversal and domain dynamics.
-* Implement Variational Monte Carlo for quantum spin systems.
-* Investigate quantum phase transitions using a transverse magnetic field.
-* Compare numerical simulations with analytical and exact results.
+Experience the simulations live in your browser:
+👉 **[Launch Live Simulation Portal](https://sumant-here.github.io/PH5730/)**
 
----
-
-# 🔬 1. Classical 2D Anisotropic Ising Model
-
-The classical Ising model consists of spins arranged on a two-dimensional lattice, where each spin can take the value:
-
-[
-s_i = \pm1
-]
-
-The system is described by the Hamiltonian
-
-[
-H = -\sum_{\langle i,j\rangle} J_{ij}s_i s_j
-]
-
-where the interaction strengths can differ along different lattice directions.
-
-### Simulation
-
-The anisotropic model was simulated using the **Metropolis Monte Carlo algorithm**.
-
-Key simulation parameters:
-
-| Parameter            |        Value |
-| -------------------- | -----------: |
-| Lattice size         | (32\times32) |
-| (J_x)                |          1.0 |
-| (J_y)                |          0.1 |
-| Temperature range    |    0.5 – 3.0 |
-| Equilibration sweeps |         2000 |
-| Measurement sweeps   |         8000 |
-
-The simulation calculates thermodynamic quantities such as:
-
-* Energy
-* Magnetization
-* Specific heat
-* Energy fluctuations
-
-### Critical Temperature
-
-The critical temperature was estimated from the behavior of the specific heat and compared with the theoretical prediction.
-
-The simulation gives approximately:
-
-[
-T_c \approx 0.95
-]
-
-while the theoretical value is approximately:
-
-[
-T_c \approx 0.906
-]
-
-The small difference can be attributed to finite-size effects and statistical fluctuations in the Monte Carlo simulation.
+### ✨ Web Portal Capabilities:
+* 🖥️ **60 FPS 2D Spin Lattice Simulator:** Live Metropolis updates on $32\times32$, $48\times48$, and $64\times64$ lattices with customizable cyber-quantum color palettes.
+* 🎛️ **Real-Time Physics Tuning:** Sliders for Temperature ($T$), Directional Couplings ($J_x, J_y$), and External Magnetic Field ($h$).
+* 📈 **Live Hysteresis Loop Tracer:** Dynamic back-and-forth field sweeps ($h: +2.0 \to -2.0 \to +2.0$) with real-time coercive field ($|h_c|$) extraction.
+* 💥 **Metastable Droplet Avalanche Visualizer:** Step-by-step relaxation player capturing sub-critical nucleation, critical droplet growth, and equilibrium reversal.
+* ⚛️ **Quantum TFIM Explorer:** Interactive Jastrow variational parameter ($\alpha$) optimization, Zero-Variance Principle demonstrator ($\mathrm{Var}(E_L) \to 0$), and Exact Diagonalization comparison.
+* 📐 **LaTeX Theory Hub:** Mathematical formulations, Onsager exact solutions, and detailed balance derivations rendered with KaTeX.
 
 ---
 
-# 🧲 2. Magnetic Hysteresis and Metastability
-
-The second study investigates the response of the 2D Ising model to an external magnetic field.
-
-The Hamiltonian includes an external field term:
-
-[
-H = -J\sum_{\langle i,j\rangle}s_i s_j
--h\sum_i s_i
-]
-
-where (h) represents the external magnetic field.
-
-### Simulation Setup
-
-A (64\times64) lattice was used to study the evolution of magnetization while sweeping the magnetic field.
-
-Important parameters include:
-
-* Temperature: (T=1.5)
-* Periodic boundary conditions
-* Metropolis Monte Carlo dynamics
-* Field sweep from (+2\rightarrow-2\rightarrow+2)
-* Field step: (\Delta h=0.05)
-* 2000 equilibration Monte Carlo steps
-* 1000 measurement steps
-
-### What Was Studied?
-
-The simulation investigates:
-
-* Magnetic hysteresis
-* Metastable states
-* Magnetization reversal
-* Coercive field
-* Temperature dependence
-* Field sweep-rate dependence
-* Relaxation after field reversal
-* Domain nucleation and growth
-
-The resulting magnetization-field curve exhibits a hysteresis loop, demonstrating the delayed response of the system to changes in the external magnetic field.
-
-The coercive field was estimated to be approximately:
-
-[
-|h_c| \approx 0.25
-]
-
----
-
-## 🔄 Magnetization Reversal
-
-When the external magnetic field changes direction, the system does not immediately reverse its magnetization.
-
-Instead, it can remain in a **metastable state** before the formation and growth of oppositely aligned spin domains causes rapid magnetization reversal.
-
-This provides a computational demonstration of how microscopic spin dynamics can produce macroscopic hysteresis.
-
----
-
-# ⚛️ 3. Variational Monte Carlo for Quantum Ising Models
-
-The third part extends the study from classical spin systems to quantum systems using **Variational Monte Carlo (VMC)**.
-
-The goal is to estimate the ground-state properties of a quantum Ising model using a parameterized trial wavefunction.
-
-The variational energy is given by
-
-[
-E(\theta)=
-\frac{\langle\psi(\theta)|H|\psi(\theta)\rangle}
-{\langle\psi(\theta)|\psi(\theta)\rangle}
-]
-
-where (\theta) represents the variational parameters.
-
-### VMC Procedure
-
-The implementation follows the standard Monte Carlo workflow:
-
-1. Initialize a spin configuration.
-2. Propose a spin update.
-3. Calculate the probability ratio.
-4. Accept or reject the configuration using the Metropolis criterion.
-5. Sample configurations from the variational probability distribution.
-6. Calculate the local energy.
-7. Estimate the expectation value of the energy.
-8. Optimize the variational parameters.
-
----
-
-## 🎲 Zero-Variance Principle
-
-The project also examines the **zero-variance principle**.
-
-For an exact eigenstate of the Hamiltonian, the local energy is constant across all sampled configurations.
-
-Therefore:
-
-[
-\mathrm{Var}(E_L)=0
-]
-
-As the trial wavefunction approaches the true ground state, the variance of the local energy should decrease.
-
-This provides a useful diagnostic for evaluating the quality of the variational wavefunction.
-
----
-
-# 🌌 4. Quantum Phase Transition
-
-The quantum Ising model was studied as a function of the transverse magnetic field (h_x).
-
-The transverse field competes with the spin-spin interaction, driving the system between different quantum phases.
-
-The study investigates the transition between:
-
-**Ferromagnetic phase → Quantum critical region → Paramagnetic phase**
-
-The transition occurs near:
-
-[
-\frac{h_x}{J}\approx1
-]
-
-The project studies quantities such as:
-
-* Ground-state energy
-* Magnetization
-* Variational parameters
-* Energy variance
-* Quantum critical behavior
-
-VMC results are also compared with **exact diagonalization** where applicable.
-
----
-
-# 📊 Key Results
-
-### Classical Ising Model
-
-* Implemented Metropolis Monte Carlo for a 2D anisotropic Ising system.
-* Estimated the critical temperature from thermodynamic observables.
-* Obtained (T_c\approx0.95), close to the theoretical value of approximately (0.906).
-* Demonstrated the effects of finite system size and Monte Carlo sampling.
-
-### Magnetic Hysteresis
-
-* Observed clear hysteresis in the magnetization-field response.
-* Estimated the coercive field.
-* Investigated metastability and delayed magnetization reversal.
-* Studied temperature and field sweep-rate dependence.
-* Observed relaxation and domain formation following field reversal.
-
-### Variational Monte Carlo
-
-* Implemented Metropolis sampling for a quantum spin system.
-* Calculated local and variational energies.
-* Investigated the zero-variance principle.
-* Optimized variational parameters.
-* Compared VMC calculations with exact diagonalization.
-* Studied the quantum phase transition induced by a transverse magnetic field.
-
----
-
-# 🛠️ Technologies & Methods
-
-### Programming
-
-* Python
-
-### Scientific Computing
-
-* NumPy
-* Matplotlib
-* Numba
-
-### Computational Methods
-
-* Monte Carlo Simulation
-* Metropolis Algorithm
-* Variational Monte Carlo
-* Exact Diagonalization
-* Statistical Sampling
-
-### Physics Concepts
-
-* Ising Model
-* Statistical Mechanics
-* Phase Transitions
-* Magnetic Hysteresis
-* Metastability
-* Quantum Phase Transitions
-* Spin Systems
-
----
-
-# 📁 Repository Structure
-
-```text
-PH5730/
-│
-├── README.md
-│
-├── notebooks/
-│   ├── classical_ising_model.ipynb
-│   ├── magnetic_hysteresis.ipynb
-│   └── variational_monte_carlo.ipynb
-│
-├── results/
-│   ├── hysteresis.png
-│   ├── temperature_dependence.png
-│   ├── relaxation.png
-│   ├── spin_configuration.png
-│   └── sweep_rate_dependence.png
-│
-├── reports/
-│   ├── quiz2_report.pdf
-│   └── end_sem_report.pdf
-│
-└── requirements.txt
+## 🔬 Scientific Research Pillars
+
+```mermaid
+graph TD
+    A[PH5730: Monte Carlo Spin Systems] --> B[1. Continuous Metropolis & VMC]
+    A --> C[2. 2D Anisotropic Classical Ising]
+    A --> D[3. Magnetic Hysteresis & Metastability]
+    A --> E[4. Quantum TFIM & Variational MC]
+
+    B --> B1[Step-size Calibration ~50%]
+    B --> B2[Autocorrelation & CLT 1/√N]
+    B --> B3[Zero-Variance Principle Var=0]
+
+    C --> C1[Checkerboard Metropolis]
+    C --> C2[Specific Heat Peak Cv]
+    C --> C3[Onsager Exact Tc = 0.906]
+
+    D --> D1[Dynamic Field Sweeps +2 to -2]
+    D --> D2[Coercive Field |hc| ≈ 0.25]
+    D --> D3[Domain Nucleation & Avalanche]
+
+    E --> E1[2-Parameter Jastrow Ansatz]
+    E --> E2[Local Energy EL Derivation]
+    E --> E3[Quantum Critical Point hx/J = 1]
 ```
 
 ---
 
-# 🚀 Getting Started
+## 📊 Key Physical Results & Formulations
 
-## 1. Clone the Repository
+### 1. 2D Classical Anisotropic Ising Model
+$$H = -J_x \sum_{\langle i,j \rangle_x} s_{i,j} s_{i+1,j} - J_y \sum_{\langle i,j \rangle_y} s_{i,j} s_{i,j+1} - h \sum_{i,j} s_{i,j}$$
 
+* **Coupling Constants:** Spatial $J_x = 1.0$, Imaginary-Time $J_y = 0.1$.
+* **Onsager Analytical Critical Temperature:**
+  $$\sinh\left(\frac{2 J_x}{T_c}\right) \sinh\left(\frac{2 J_y}{T_c}\right) = 1 \implies T_c^{\text{exact}} \approx 0.9064$$
+* **Numerical Simulation:** Measured specific heat peak on $32\times32$ lattice at $T_c \approx 0.950$ (finite-size rounding).
+
+| Observable | Simulated ($32\times32$) | Analytical Onsager / Exact | Notes |
+| :--- | :---: | :---: | :--- |
+| **Critical Temp $T_c$** | $\approx 0.950$ | $0.9064$ | Finite-size shift $\Delta T \propto L^{-1/\nu}$ |
+| **Isotropic $T_c$ ($J_x=J_y$)** | $\approx 2.27$ | $2.2692$ | Standard 2D Ising limit |
+
+---
+
+### 2. Magnetic Hysteresis & Non-Equilibrium Dynamics
+$$H = -J \sum_{\langle i,j \rangle} s_i s_j - h(t) \sum_i s_i$$
+
+* **Coercive Field:** $|h_c| \approx 0.250$ at $T = 1.5$.
+* **Thermal Narrowing:** Hysteresis area shrinks smoothly as $T \to T_c = 2.269$ and vanishes completely in the paramagnetic phase ($T = 2.5$).
+* **Dynamic Broadening:** Fast sweeps ($100\text{ MCS/step}$) exhibit wider loops than near-equilibrium slow sweeps ($1000\text{ MCS/step}$).
+* **Droplet Nucleation Regime ($h = -0.8$):**
+  1. *Metastable Plateau ($t < 10\text{ MCS}$):* System trapped in false vacuum with $m \approx +1$.
+  2. *Avalanche Decay ($t \approx 18\text{ MCS}$):* Nucleus exceeds critical droplet radius $R_c = \sigma / (2|h|)$, triggering rapid collapse.
+  3. *Reversed Ground State ($t > 50\text{ MCS}$):* Magnetization settles into new equilibrium ($m \approx -1$).
+
+---
+
+### 3. Quantum Transverse Field Ising Model (TFIM) via VMC
+$$\hat{H} = -J \sum_{i=1}^N \sigma_i^z \sigma_{i+1}^z - h_x \sum_{i=1}^N \sigma_i^x$$
+
+* **Jastrow Wavefunction Ansatz:**
+  $$\psi(S) = \exp\left(\alpha \sum_{i=1}^N s_i s_{i+1} + \beta \sum_{i=1}^N s_i\right)$$
+* **Local Energy Formula:**
+  $$E_L(S) = -J \sum_{i=1}^N s_i s_{i+1} - h_x \sum_{i=1}^N \exp\left(-2 s_i [\alpha(s_{i-1} + s_{i+1}) + \beta]\right)$$
+* **Quantum Phase Transition:** Order parameter $\langle |m_z| \rangle$ drops sharply at the quantum critical point $h_x / J = 1.0$, transitioning from ferromagnetic order to quantum paramagnetism.
+
+---
+
+### 4. Continuous Metropolis & Zero-Variance Principle
+* **1D Anharmonic Oscillator:** $H = -\frac{1}{2}\frac{d^2}{dx^2} + \frac{1}{2}x^2 + \lambda x^4$.
+* **Zero-Variance Principle:** For an exact eigenstate, $H\psi = E\psi \implies E_L(x) = E_0 = \text{const} \implies \mathrm{Var}(E_L) \equiv 0$.
+* **Central Limit Theorem:** Verified statistical uncertainty decay $\mathrm{SE}(\langle E \rangle) \propto 1/\sqrt{N}$.
+
+---
+
+## 📁 Repository Structure
+
+```text
+PH5730/
+├── .github/
+│   └── workflows/
+│       └── deploy.yml                   # Automated GitHub Pages CI/CD workflow
+├── notebooks/
+│   ├── 01_continuous_metropolis_vmc.ipynb
+│   ├── 02_classical_anisotropic_ising.ipynb
+│   ├── 03_magnetic_hysteresis_metastability.ipynb
+│   └── 04_quantum_ising_tfim_vmc.ipynb
+├── src/
+│   ├── __init__.py
+│   ├── continuous_vmc.py                # 1D MCMC, Anharmonic VMC & CLT
+│   ├── classical_ising.py               # 2D Anisotropic Ising Checkerboard MCMC
+│   ├── hysteresis.py                    # Non-equilibrium Field Sweeps & Nucleation
+│   ├── quantum_vmc.py                   # Quantum TFIM, Jastrow VMC & Exact Diag
+│   └── generate_results.py              # Publication-grade plot generator
+├── reports/
+│   ├── quiz1_metropolis_vmc.pdf         # Quiz 1 Full Report
+│   ├── quiz2_magnetic_hysteresis.pdf    # Quiz 2 Full Report
+│   └── endsem_quantum_ising_vmc.pdf     # End-Sem Full Report
+├── results/                             # Generated High-Resolution Figures
+│   ├── acceptance_vs_delta.png
+│   ├── clt_verification.png
+│   ├── hysteresis_loop.png
+│   ├── hysteresis_vs_temperature.png
+│   ├── sweep_rate_dependence.png
+│   ├── relaxation_field_reversal.png
+│   ├── spin_configuration_relaxation.png
+│   ├── specific_heat_anisotropic.png
+│   ├── quantum_phase_transition.png
+│   ├── vmc_vs_exact_diagonalization.png
+│   └── zero_variance_optimization.png
+├── tests/
+│   └── test_physics.py                  # Pytest verification suite
+├── docs/                                # GitHub Pages Static Build
+│   ├── index.html
+│   ├── style.css
+│   └── app.js
+├── index.html                           # Standalone Web Simulation Portal
+├── style.css                            # Modern Cyber-Quantum Dark Styling
+├── app.js                               # Real-Time Web Simulation Engine
+├── streamlit_app.py                     # Streamlit Cloud Web Application
+├── requirements.txt                     # Dependencies
+└── pyproject.toml                       # Python Packaging Configuration
+```
+
+---
+
+## 🚀 Getting Started & Local Execution
+
+### 1. Clone the Repository
 ```bash
 git clone https://github.com/sumant-here/PH5730.git
 cd PH5730
 ```
 
-## 2. Install Dependencies
-
+### 2. Set Up Virtual Environment & Install Dependencies
 ```bash
+python -m venv venv
+# On Windows:
+.\venv\Scripts\activate
+# On Linux/macOS:
+source venv/bin/activate
+
 pip install -r requirements.txt
 ```
 
-## 3. Launch Jupyter Notebook
-
+### 3. Run Unit Tests
 ```bash
-jupyter notebook
+pytest -v tests/
 ```
 
-Open the notebooks inside the `notebooks/` directory and execute the cells to reproduce the simulations.
+### 4. Launch Interactive Web Portal (Local Server)
+```bash
+python -m http.server 8000
+```
+Open [http://localhost:8000](http://localhost:8000) in your browser.
+
+### 5. Launch Streamlit Application
+```bash
+streamlit run streamlit_app.py
+```
+
+### 6. Run Jupyter Notebooks
+```bash
+jupyter notebook notebooks/
+```
 
 ---
 
-# 📈 Reproducibility
+## 🌐 Deployment Instructions
 
-The simulations are stochastic and therefore individual runs may produce slightly different numerical results.
+### A. GitHub Pages (Automated Deployment)
+This repository includes a pre-configured GitHub Actions workflow in [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml).
+1. Push this repository to GitHub.
+2. In your repository settings, navigate to **Settings** $\to$ **Pages**.
+3. Under **Build and deployment** $\to$ **Source**, select **GitHub Actions**.
+4. The site will automatically build and deploy to:
+   `https://<username>.github.io/PH5730/`
 
-Random seeds can be specified where required to make experiments reproducible.
-
-For more reliable estimates, increase:
-
-* Number of equilibration steps
-* Number of measurement steps
-* Number of Monte Carlo samples
-* Number of independent simulation runs
-
----
-
-# 💡 Key Learnings
-
-Through this project, I gained practical experience in:
-
-* Translating physical models into computational algorithms.
-* Implementing Metropolis Monte Carlo from scratch.
-* Handling equilibration and statistical sampling.
-* Measuring thermodynamic observables from Monte Carlo configurations.
-* Understanding finite-size effects near phase transitions.
-* Simulating metastability and magnetic hysteresis.
-* Implementing Variational Monte Carlo for quantum systems.
-* Comparing numerical simulations with theoretical and exact results.
-* Using vectorization and JIT compilation to improve simulation performance.
+### B. Streamlit Community Cloud (1-Click)
+1. Go to [share.streamlit.io](https://share.streamlit.io/).
+2. Select your repository `PH5730`.
+3. Set the Main file path to `streamlit_app.py`.
+4. Click **Deploy**!
 
 ---
 
-# 🎓 Course Information
+## 🎓 Academic Information & Citation
 
-**Course:** PH5730 — Computational Physics
-**Project:** Monte Carlo Simulation of Classical and Quantum Spin Systems
-
-**Author:** Sumant
-**Repository:** [PH5730](https://github.com/sumant-here/PH5730)
+* **Course:** PH5730 — Computational Physics
+* **Institution:** Indian Institute of Technology Madras (IIT Madras)
+* **Author:** Sumanta Pradhan (Roll No: `EP23B030`)
+* **Repository:** [https://github.com/sumant-here/PH5730](https://github.com/sumant-here/PH5730)
 
 ---
 
-## ⭐ Project Highlights
-
-> **Classical Monte Carlo → Magnetic Hysteresis → Variational Monte Carlo → Quantum Phase Transition**
-
-This project demonstrates how computational methods can be used to study complex physical phenomena ranging from classical thermal phase transitions to quantum critical behavior.
+## 📜 License
+This project is licensed under the MIT License - see the LICENSE file for details.

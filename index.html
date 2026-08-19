@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PH5730: Classical & Quantum Monte Carlo Physics Simulation Portal</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts: Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+    <!-- KaTeX for crisp LaTeX mathematics rendering -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js"></script>
+</head>
+<body>
+    <div class="bg-ambient"></div>
+
+    <!-- Navigation Header -->
+    <header class="navbar">
+        <div class="container nav-content">
+            <a href="#" class="logo-group">
+                <div class="logo-badge">⚛️</div>
+                <div class="logo-text">
+                    <h1>PH5730 <span>• Physics Portal</span></h1>
+                    <p>Monte Carlo Simulations of Classical & Quantum Spin Systems</p>
+                </div>
+            </a>
+            <div class="nav-actions">
+                <span class="badge badge-ordered">● Live Simulation Engine</span>
+                <a href="https://github.com/sumant-here/PH5730" target="_blank" class="btn-github">
+                    <svg height="18" width="18" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+                    GitHub Repo
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="container">
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero-pill">✨ Computational Physics Research • IIT Madras</div>
+            <h2 class="hero-title">Classical & Quantum Spin Dynamics</h2>
+            <p class="hero-subtitle">Interactive research portal implementing Metropolis Monte Carlo, Dynamic Magnetic Hysteresis, Variational Monte Carlo (VMC), and Quantum Phase Transitions.</p>
+
+            <!-- Navigation Tabs -->
+            <div class="tabs-wrapper">
+                <button class="tab-btn active" data-tab="tab-ising">🔬 2D Anisotropic Ising</button>
+                <button class="tab-btn" data-tab="tab-hysteresis">🧲 Magnetic Hysteresis</button>
+                <button class="tab-btn" data-tab="tab-quantum">⚛️ Quantum VMC (TFIM)</button>
+                <button class="tab-btn" data-tab="tab-continuous">🎲 Continuous Metropolis</button>
+                <button class="tab-btn" data-tab="tab-gallery">📊 Results & Reports</button>
+                <button class="tab-btn" data-tab="tab-theory">📐 Mathematical Theory</button>
+            </div>
+        </section>
+
+        <!-- ==========================================================================
+             TAB 1: 2D Classical Anisotropic Ising Model
+             ========================================================================== -->
+        <section id="tab-ising" class="tab-pane active">
+            <!-- Metrics Row -->
+            <div class="grid-4">
+                <div class="metric-box">
+                    <span class="metric-lbl">Energy per Spin $\langle E \rangle / N$</span>
+                    <span id="ising-metric-energy" class="metric-val">-1.4280</span>
+                </div>
+                <div class="metric-box">
+                    <span class="metric-lbl">Magnetization $\langle M \rangle / N$</span>
+                    <span id="ising-metric-mag" class="metric-val">+0.9420</span>
+                </div>
+                <div class="metric-box">
+                    <span class="metric-lbl">Onsager Exact $T_c$</span>
+                    <span id="ising-metric-tc" class="metric-val">0.9064</span>
+                </div>
+                <div class="metric-box">
+                    <span class="metric-lbl">Current Thermodynamic Phase</span>
+                    <span id="ising-status-badge" class="badge badge-ordered" style="margin-top: 6px; font-size: 0.82rem;">● Ferromagnetic Ordered</span>
+                </div>
+            </div>
+
+            <!-- Simulation Grid -->
+            <div class="grid-2">
+                <!-- Left: Live Canvas -->
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">🖥️ Real-Time 2D Spin Lattice</h3>
+                        <span id="ising-fps" class="badge badge-ordered">60 FPS</span>
+                    </div>
+
+                    <div class="canvas-wrapper">
+                        <canvas id="ising-canvas" width="48" height="48" style="width: 100%; height: 320px;"></canvas>
+                        <div class="canvas-overlay">Metropolis MCMC</div>
+                    </div>
+
+                    <!-- Presets -->
+                    <div style="margin-top: 14px;">
+                        <span style="font-size: 0.78rem; color: var(--text-muted); font-weight: 600; text-transform: uppercase;">Quick Physical Presets:</span>
+                        <div class="btn-group" style="margin-top: 6px;">
+                            <button class="preset-btn" data-ising-preset="ferro">🧊 Deep Ferromagnet ($T < T_c$)</button>
+                            <button class="preset-btn" data-ising-preset="critical">⚡ Critical ($T \approx T_c$)</button>
+                            <button class="preset-btn" data-ising-preset="para">🔥 Disordered ($T > T_c$)</button>
+                            <button class="preset-btn" data-ising-preset="1d">⛓️ 1D Coupled Chains ($J_y=0.01$)</button>
+                            <button class="preset-btn" data-ising-preset="metastable">🧲 Metastable Field Flip</button>
+                        </div>
+                    </div>
+
+                    <!-- Actions -->
+                    <div class="btn-group">
+                        <button id="ising-btn-play" class="btn btn-primary">⏸ Pause</button>
+                        <button id="ising-btn-reset" class="btn btn-secondary">🔄 Randomize</button>
+                        <button id="ising-btn-flip" class="btn btn-secondary">↕ Flip All Spins</button>
+                    </div>
+                </div>
+
+                <!-- Right: Controls & Parameters -->
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">🎛️ Simulation Parameters & Coupling</h3>
+                        <span class="badge badge-ordered">Interactive</span>
+                    </div>
+
+                    <div class="controls-grid">
+                        <div class="control-item">
+                            <div class="control-header">
+                                <span>Temperature ($T$)</span>
+                                <span id="ising-temp-val" class="control-val">0.95</span>
+                            </div>
+                            <input type="range" id="ising-temp" min="0.1" max="3.5" step="0.05" value="0.95">
+                        </div>
+
+                        <div class="control-item">
+                            <div class="control-header">
+                                <span>Spatial Coupling ($J_x$)</span>
+                                <span id="ising-jx-val" class="control-val">1.00</span>
+                            </div>
+                            <input type="range" id="ising-jx" min="0.1" max="2.0" step="0.1" value="1.0">
+                        </div>
+
+                        <div class="control-item">
+                            <div class="control-header">
+                                <span>Imaginary-Time Coupling ($J_y$)</span>
+                                <span id="ising-jy-val" class="control-val">0.10</span>
+                            </div>
+                            <input type="range" id="ising-jy" min="0.01" max="1.5" step="0.02" value="0.1">
+                        </div>
+
+                        <div class="control-item">
+                            <div class="control-header">
+                                <span>External Magnetic Field ($h$)</span>
+                                <span id="ising-h-val" class="control-val">0.00</span>
+                            </div>
+                            <input type="range" id="ising-h" min="-2.0" max="2.0" step="0.05" value="0.0">
+                        </div>
+
+                        <div class="control-item">
+                            <div class="control-header">
+                                <span>Lattice Size ($L \times L$)</span>
+                            </div>
+                            <select id="ising-size" class="btn btn-secondary btn-sm" style="width: 100%; padding: 8px;">
+                                <option value="32">32 × 32 (1,024 spins)</option>
+                                <option value="48" selected>48 × 48 (2,304 spins)</option>
+                                <option value="64">64 × 64 (4,096 spins)</option>
+                            </select>
+                        </div>
+
+                        <div class="control-item">
+                            <div class="control-header">
+                                <span>Color Palette Theme</span>
+                            </div>
+                            <select id="ising-theme" class="btn btn-secondary btn-sm" style="width: 100%; padding: 8px;">
+                                <option value="cyber" selected>Cyber Neon (Cyan / Rose)</option>
+                                <option value="thermal">Thermal Heatmap (Amber / Slate)</option>
+                                <option value="emerald">Quantum Emerald (Emerald / Dark)</option>
+                                <option value="classic">Classic Magnetic (Blue / Red)</option>
+                            </select>
+                        </div>
+
+                        <div class="control-item" style="grid-column: 1 / -1;">
+                            <div class="control-header">
+                                <span>Simulation Speed (Sweeps per Frame)</span>
+                                <span id="ising-speed-val" class="control-val">5x</span>
+                            </div>
+                            <input type="range" id="ising-speed" min="1" max="20" step="1" value="5">
+                        </div>
+                    </div>
+
+                    <div class="theory-block" style="margin-top: 20px;">
+                        <strong>Anisotropic Hamiltonian:</strong>
+                        $$H = -J_x \sum_{\langle i, j \rangle_x} s_{i,j} s_{i+1,j} - J_y \sum_{\langle i, j \rangle_y} s_{i,j} s_{i,j+1} - h \sum_{i,j} s_{i,j}$$
+                        <em>Exact Onsager Critical Condition:</em> $\sinh\left(\frac{2 J_x}{T_c}\right) \sinh\left(\frac{2 J_y}{T_c}\right) = 1 \implies T_c \approx 0.906$ for $J_x=1.0, J_y=0.1$.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================================================
+             TAB 2: Magnetic Hysteresis & Metastability
+             ========================================================================== -->
+        <section id="tab-hysteresis" class="tab-pane">
+            <div class="grid-3">
+                <div class="metric-box">
+                    <span class="metric-lbl">External Magnetic Field ($h$)</span>
+                    <span id="hyst-current-h" class="metric-val">+2.00</span>
+                </div>
+                <div class="metric-box">
+                    <span class="metric-lbl">Averaged Magnetization ($m$)</span>
+                    <span id="hyst-current-m" class="metric-val">+1.00</span>
+                </div>
+                <div class="metric-box">
+                    <span class="metric-lbl">Extracted Coercive Field $|h_c|$</span>
+                    <span id="hyst-hc-val" class="metric-val">0.250</span>
+                </div>
+            </div>
+
+            <div class="grid-2">
+                <!-- Dual Interactive Canvas: Hysteresis Loop -->
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">📈 Dynamic Hysteresis Loop Tracer</h3>
+                        <span class="badge badge-critical">Live Sweep</span>
+                    </div>
+
+                    <div class="canvas-wrapper" style="min-height: 280px;">
+                        <canvas id="hysteresis-chart-canvas"></canvas>
+                    </div>
+
+                    <div class="btn-group">
+                        <button id="hyst-btn-sweep" class="btn btn-primary">▶ Start Full Cycle ($+2 \to -2 \to +2$)</button>
+                        <button id="hyst-btn-reset" class="btn btn-secondary">🔄 Reset</button>
+                    </div>
+                </div>
+
+                <!-- Dual Interactive Canvas: Spin Domain Visualizer -->
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">🧲 Real-Time Domain Alignment</h3>
+                        <span class="badge badge-ordered">32 × 32 Lattice</span>
+                    </div>
+
+                    <div class="canvas-wrapper" style="min-height: 280px;">
+                        <canvas id="hysteresis-lattice-canvas" width="32" height="32" style="width: 280px; height: 280px;"></canvas>
+                    </div>
+
+                    <div class="controls-grid" style="margin-top: 10px;">
+                        <div class="control-item">
+                            <div class="control-header"><span>Cycle Temperature ($T$)</span></div>
+                            <select id="hyst-temp-select" class="btn btn-secondary btn-sm" style="width: 100%;">
+                                <option value="1.0">T = 1.0 (Broad Loop, Large Coercivity)</option>
+                                <option value="1.5" selected>T = 1.5 (Standard Hysteresis, hc ≈ 0.25)</option>
+                                <option value="2.0">T = 2.0 (Near Critical Narrowing)</option>
+                                <option value="2.5">T = 2.5 (Supercritical Paramagnet, No Hysteresis)</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Relaxation & Nucleation Deep Dive -->
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title">💥 Droplet Nucleation & Domain Avalanche ($h = -0.8$)</h3>
+                    <span class="badge badge-ordered">Non-Equilibrium Relaxation</span>
+                </div>
+                <div class="grid-3" style="margin-top: 10px;">
+                    <div class="metric-box">
+                        <strong style="color: var(--accent-cyan);">1. Metastable Plateau ($t < 10\text{ MCS}$)</strong>
+                        <p style="font-size: 0.82rem; color: var(--text-secondary); margin-top: 6px;">Spins remain frozen in $+1$ state despite opposing field $h=-0.8$. Sub-critical droplets form and collapse due to surface tension.</p>
+                    </div>
+                    <div class="metric-box">
+                        <strong style="color: var(--accent-rose);">2. Critical Droplet Avalanche ($t \approx 18\text{ MCS}$)</strong>
+                        <p style="font-size: 0.82rem; color: var(--text-secondary); margin-top: 6px;">A fluctuation creates a droplet larger than critical radius $R_c = \sigma / (2|h|)$. Magnetization collapses precipitously.</p>
+                    </div>
+                    <div class="metric-box">
+                        <strong style="color: var(--accent-emerald);">3. Reversed Equilibrium ($t > 50\text{ MCS}$)</strong>
+                        <p style="font-size: 0.82rem; color: var(--text-secondary); margin-top: 6px;">Domain walls coalesce across boundaries, settling into the reversed ground state ($m \approx -1$).</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================================================
+             TAB 3: Quantum Variational Monte Carlo (TFIM)
+             ========================================================================== -->
+        <section id="tab-quantum" class="tab-pane">
+            <div class="grid-3">
+                <div class="metric-box">
+                    <span class="metric-lbl">Exact Ground State Energy $E_0 / N$</span>
+                    <span id="q-e0-val" class="metric-val">-1.2732</span>
+                </div>
+                <div class="metric-box">
+                    <span class="metric-lbl">Longitudinal Order Parameter $\langle |m_z| \rangle$</span>
+                    <span id="q-mz-val" class="metric-val">0.0000</span>
+                </div>
+                <div class="metric-box">
+                    <span class="metric-lbl">Energy Variance $\mathrm{Var}(E_L)$</span>
+                    <span id="q-var-val" class="metric-val">0.02000</span>
+                </div>
+            </div>
+
+            <div class="grid-2">
+                <!-- VMC Energy Parabola & Zero Variance Principle -->
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">⚛️ Jastrow Variational Energy & Zero Variance</h3>
+                        <span class="badge badge-ordered">TFIM Quantum State</span>
+                    </div>
+
+                    <div class="canvas-wrapper">
+                        <canvas id="quantum-vmc-canvas"></canvas>
+                    </div>
+
+                    <div class="controls-grid" style="margin-top: 14px;">
+                        <div class="control-item">
+                            <div class="control-header">
+                                <span>Transverse Field ($h_x / J$)</span>
+                                <span id="q-hx-val" class="control-val">1.00</span>
+                            </div>
+                            <input type="range" id="q-hx" min="0.1" max="2.5" step="0.05" value="1.0">
+                        </div>
+
+                        <div class="control-item">
+                            <div class="control-header">
+                                <span>Variational Jastrow Coupling ($\alpha$)</span>
+                                <span id="q-alpha-val" class="control-val">0.35</span>
+                            </div>
+                            <input type="range" id="q-alpha" min="0.0" max="0.9" step="0.02" value="0.35">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Theory & Exact Diagonalization -->
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">🌌 Quantum Critical Point ($h_x / J = 1.0$)</h3>
+                        <span class="badge badge-critical">Phase Transition</span>
+                    </div>
+
+                    <div class="theory-block">
+                        <strong>Transverse Field Ising Hamiltonian:</strong>
+                        $$H = -J \sum_{i=1}^N \sigma_i^z \sigma_{i+1}^z - h_x \sum_{i=1}^N \sigma_i^x$$
+                        <strong>Two-Parameter Jastrow Trial State:</strong>
+                        $$\psi(S) = \exp\left(\alpha \sum_{i=1}^N s_i s_{i+1} + \beta \sum_{i=1}^N s_i\right)$$
+                        <strong>Local Energy:</strong>
+                        $$E_L(S) = -J \sum s_i s_{i+1} - h_x \sum \exp\left(-2 s_i [\alpha(s_{i-1}+s_{i+1}) + \beta]\right)$$
+                    </div>
+
+                    <p style="font-size: 0.85rem; color: var(--text-secondary); margin-top: 10px;">
+                        As the transverse field $h_x$ increases past the critical point $h_x/J = 1.0$, quantum tunneling destroys ferromagnetic alignment, causing the absolute magnetization $\langle |m_z| \rangle$ to vanish into the quantum paramagnetic phase.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================================================
+             TAB 4: Continuous Metropolis & Anharmonic Oscillator
+             ========================================================================== -->
+        <section id="tab-continuous" class="tab-pane">
+            <div class="grid-2">
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">🎲 Continuous Metropolis Proposal & Potential Well</h3>
+                        <span class="badge badge-ordered">1D Quantum Oscillator</span>
+                    </div>
+
+                    <div class="canvas-wrapper">
+                        <canvas id="sho-canvas"></canvas>
+                    </div>
+
+                    <div class="controls-grid" style="margin-top: 14px;">
+                        <div class="control-item">
+                            <div class="control-header">
+                                <span>Proposal Step Size ($\delta$)</span>
+                                <span id="sho-delta-val" class="control-val">1.50</span>
+                            </div>
+                            <input type="range" id="sho-delta" min="0.1" max="4.0" step="0.1" value="1.5">
+                        </div>
+                        <div class="control-item">
+                            <div class="control-header">
+                                <span>Simulated Acceptance Rate ($\eta$)</span>
+                                <span id="sho-acc-val" class="control-val">49.7%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">📊 Statistical Mechanical Diagnostics</h3>
+                    </div>
+                    <div class="theory-block">
+                        <strong>Zero-Variance Principle:</strong>
+                        $$\mathrm{Var}(E_L) = \langle E_L^2 \rangle - \langle E_L \rangle^2 = 0 \quad \text{if } \psi(x) = \psi_{\text{exact}}(x)$$
+                        For the unperturbed harmonic oscillator ($\lambda = 0$), setting $\alpha = 0.5$ yields:
+                        $$E_L(x) = 0.5 - 2(0.25)x^2 + 0.5x^2 = 0.5 \quad \forall x \implies \mathrm{Var}(E_L) \equiv 0$$
+                    </div>
+                    <div class="theory-block" style="border-left-color: var(--accent-purple);">
+                        <strong>Central Limit Theorem Convergence:</strong>
+                        $$\mathrm{SE}(\langle E \rangle) = \frac{\sigma_{E_L}}{\sqrt{N_{\text{eff}}}} \propto \frac{1}{\sqrt{N}}$$
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================================================
+             TAB 5: Results Gallery & Academic Reports
+             ========================================================================== -->
+        <section id="tab-gallery" class="tab-pane">
+            <div class="card" style="margin-bottom: 24px;">
+                <div class="card-header">
+                    <h3 class="card-title">📑 Official Academic Reports & Jupyter Notebooks</h3>
+                </div>
+                <div class="grid-3">
+                    <div class="metric-box">
+                        <strong style="color: var(--accent-cyan);">Quiz 1: Continuous Metropolis & VMC</strong>
+                        <p style="font-size: 0.8rem; color: var(--text-muted); margin: 6px 0 12px;">Step size calibration, autocorrelation, anharmonic oscillator, and zero variance.</p>
+                        <div style="display: flex; gap: 8px;">
+                            <a href="reports/quiz1_metropolis_vmc.pdf" target="_blank" class="btn btn-primary btn-sm">📥 PDF Report</a>
+                            <a href="notebooks/01_continuous_metropolis_vmc.ipynb" download class="btn btn-secondary btn-sm">📓 Notebook</a>
+                        </div>
+                    </div>
+
+                    <div class="metric-box">
+                        <strong style="color: var(--accent-rose);">Quiz 2: Magnetic Hysteresis in 2D Ising</strong>
+                        <p style="font-size: 0.8rem; color: var(--text-muted); margin: 6px 0 12px;">Metastability, coercive field $h_c$, sweep rate effects, and domain nucleation.</p>
+                        <div style="display: flex; gap: 8px;">
+                            <a href="reports/quiz2_magnetic_hysteresis.pdf" target="_blank" class="btn btn-primary btn-sm">📥 PDF Report</a>
+                            <a href="notebooks/03_magnetic_hysteresis_metastability.ipynb" download class="btn btn-secondary btn-sm">📓 Notebook</a>
+                        </div>
+                    </div>
+
+                    <div class="metric-box">
+                        <strong style="color: var(--accent-emerald);">End-Sem: Quantum TFIM & Anisotropic</strong>
+                        <p style="font-size: 0.8rem; color: var(--text-muted); margin: 6px 0 12px;">2D anisotropic Ising Onsager $T_c$, Quantum TFIM Jastrow VMC vs Exact Diag.</p>
+                        <div style="display: flex; gap: 8px;">
+                            <a href="reports/endsem_quantum_ising_vmc.pdf" target="_blank" class="btn btn-primary btn-sm">📥 PDF Report</a>
+                            <a href="notebooks/04_quantum_ising_tfim_vmc.ipynb" download class="btn btn-secondary btn-sm">📓 Notebook</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- High Res Figure Gallery -->
+            <div class="gallery-grid">
+                <div class="gallery-card">
+                    <img src="results/hysteresis_loop.png" alt="Magnetic Hysteresis Loop">
+                    <div class="gallery-caption">
+                        <h4>Magnetic Hysteresis Loop</h4>
+                        <p>Non-equilibrium magnetization cycle ($L=64, T=1.5, |h_c| \approx 0.25$).</p>
+                    </div>
+                </div>
+
+                <div class="gallery-card">
+                    <img src="results/hysteresis_vs_temperature.png" alt="Hysteresis vs Temperature">
+                    <div class="gallery-caption">
+                        <h4>Temperature Dependence</h4>
+                        <p>Hysteresis narrowing across $T = 1.0, 1.5, 2.0, 2.5$.</p>
+                    </div>
+                </div>
+
+                <div class="gallery-card">
+                    <img src="results/sweep_rate_dependence.png" alt="Sweep Rate Dependence">
+                    <div class="gallery-caption">
+                        <h4>Sweep Rate Dependence</h4>
+                        <p>Dynamic loop broadening: 100 MCS/step vs 1000 MCS/step.</p>
+                    </div>
+                </div>
+
+                <div class="gallery-card">
+                    <img src="results/spin_configuration_relaxation.png" alt="Spin Domain Snapshots">
+                    <div class="gallery-caption">
+                        <h4>Domain Nucleation Snapshots</h4>
+                        <p>Pre-drop, critical droplet avalanche, and reversed ground state.</p>
+                    </div>
+                </div>
+
+                <div class="gallery-card">
+                    <img src="results/specific_heat_anisotropic.png" alt="Anisotropic Specific Heat">
+                    <div class="gallery-caption">
+                        <h4>Anisotropic Specific Heat Peak</h4>
+                        <p>Comparison of simulated peak ($T_c \approx 0.95$) with Onsager exact ($T_c = 0.906$).</p>
+                    </div>
+                </div>
+
+                <div class="gallery-card">
+                    <img src="results/quantum_phase_transition.png" alt="Quantum Phase Transition">
+                    <div class="gallery-caption">
+                        <h4>Quantum Phase Transition</h4>
+                        <p>Order parameter $\langle |m_z| \rangle$ vanishing across critical point $h_x / J = 1.0$.</p>
+                    </div>
+                </div>
+
+                <div class="gallery-card">
+                    <img src="results/vmc_vs_exact_diagonalization.png" alt="VMC vs Exact Diagonalization">
+                    <div class="gallery-caption">
+                        <h4>VMC vs Exact Diagonalization</h4>
+                        <p>Ground-state energy per spin $E_0/N$ comparison for 1D TFIM ($N=10$).</p>
+                    </div>
+                </div>
+
+                <div class="gallery-card">
+                    <img src="results/zero_variance_optimization.png" alt="Zero Variance Principle">
+                    <div class="gallery-caption">
+                        <h4>Zero-Variance Principle</h4>
+                        <p>Simultaneous ground state energy minimization and variance reduction.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================================================
+             TAB 6: LaTeX Mathematical Physics Theory
+             ========================================================================== -->
+        <section id="tab-theory" class="tab-pane">
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title">📚 Comprehensive Physics & Mathematical Formulations</h3>
+                </div>
+
+                <div class="theory-block">
+                    <h4>1. 2D Anisotropic Ising Model & Onsager Analytical Solution</h4>
+                    <p>The system Hamiltonian on a rectangular square lattice with periodic boundary conditions is:</p>
+                    $$\mathcal{H} = -J_x \sum_{i,j} s_{i,j} s_{i+1,j} - J_y \sum_{i,j} s_{i,j} s_{i,j+1} - h \sum_{i,j} s_{i,j}$$
+                    <p>Onsager's exact condition for the critical temperature $T_c$ of the anisotropic lattice is given by:</p>
+                    $$\sinh\left(\frac{2J_x}{k_B T_c}\right) \sinh\left(\frac{2J_y}{k_B T_c}\right) = 1$$
+                    <p>For spatial coupling $J_x = 1.0$ and imaginary-time coupling $J_y = 0.1$, the exact numerical root is $T_c^{\text{exact}} \approx 0.9064$. Specific heat is computed via energy fluctuations:</p>
+                    $$C_v = \frac{\langle E^2 \rangle - \langle E \rangle^2}{N k_B T^2}$$
+                </div>
+
+                <div class="theory-block" style="border-left-color: var(--accent-rose);">
+                    <h4>2. Metropolis Algorithm Detailed Balance</h4>
+                    <p>The Metropolis transition probability $W(S \to S')$ satisfies detailed balance:</p>
+                    $$P(S) W(S \to S') = P(S') W(S' \to S)$$
+                    $$\frac{W(S \to S')}{W(S' \to S)} = \frac{P(S')}{P(S)} = e^{-\beta \Delta E}$$
+                    $$A(S \to S') = \min\left(1, e^{-\beta \Delta E}\right)$$
+                    <p>where for a single spin flip $s_i \to -s_i$, the energy difference is:</p>
+                    $$\Delta E = 2 s_i \left( J_x \sum_{j \in \text{nn}_x} s_j + J_y \sum_{j \in \text{nn}_y} s_j + h \right)$$
+                </div>
+
+                <div class="theory-block" style="border-left-color: var(--accent-purple);">
+                    <h4>3. Quantum Transverse-Field Ising Model (TFIM) and VMC</h4>
+                    <p>The quantum Hamiltonian with spin-1/2 Pauli operators:</p>
+                    $$\hat{H} = -J \sum_{i=1}^N \sigma_i^z \sigma_{i+1}^z - h_x \sum_{i=1}^N \sigma_i^x$$
+                    <p>Using the two-parameter Jastrow trial state $|\psi(\alpha, \beta)\rangle = \sum_S \psi(S) |S\rangle$ with $\psi(S) = \exp\left(\alpha \sum s_i s_{i+1} + \beta \sum s_i\right)$, the local energy is:</p>
+                    $$E_L(S) = \frac{\langle S|\hat{H}|\psi\rangle}{\langle S|\psi\rangle} = -J \sum_{i=1}^N s_i s_{i+1} - h_x \sum_{i=1}^N \frac{\psi(S^{(i)})}{\psi(S)}$$
+                    $$E_L(S) = -J \sum_{i=1}^N s_i s_{i+1} - h_x \sum_{i=1}^N \exp\left(-2 s_i [\alpha(s_{i-1} + s_{i+1}) + \beta]\right)$$
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p><strong>PH5730: Computational Physics</strong> • Monte Carlo Simulations of Classical & Quantum Spin Systems</p>
+            <p style="margin-top: 6px;">Author: <strong>Sumanta Pradhan (EP23B030)</strong> • Department of Physics, Indian Institute of Technology Madras</p>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
